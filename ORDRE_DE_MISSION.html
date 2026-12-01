@@ -1103,7 +1103,10 @@ window.addEventListener('DOMContentLoaded', function(){
     document.querySelectorAll('.empty-p').forEach(function(el){ el.classList.remove('empty-p'); });
   }
   var TXT=['text','email','tel','search','url',''];
+  /* Nom du PDF = titre de la page au moment de l'impression : OM_Titre_AAAAMMJJ */
+  var _origTitle=document.title;
   window.addEventListener('beforeprint',function(){
+    document.title='OM_'+safeName(gv('titre')||'Ordre_Mission')+'_'+todayStr();
     clearPv();
     document.querySelectorAll('input,textarea').forEach(function(f){
       if(f.tagName==='INPUT' && TXT.indexOf(f.type||'text')<0) return;
@@ -1117,7 +1120,7 @@ window.addEventListener('DOMContentLoaded', function(){
       f.parentNode.insertBefore(pv,f.nextSibling);
     });
   });
-  window.addEventListener('afterprint',function(){ setTimeout(clearPv,200); });
+  window.addEventListener('afterprint',function(){ document.title=_origTitle; setTimeout(clearPv,200); });
 })();
 </script>
 </body>
