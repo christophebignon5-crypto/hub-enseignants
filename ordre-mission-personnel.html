@@ -87,6 +87,12 @@ textarea{resize:vertical;min-height:80px;}
 .avis-box label{display:block;font-weight:700;font-size:12px;color:var(--gr);margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px;}
 .sign-block{text-align:right;font-size:12px;color:var(--mu);}
 .sign-line{height:55px;border-bottom:1px solid #aaa;margin-top:5px;}
+.sig-drop{position:relative;cursor:pointer;outline:none;height:55px;border:1px dashed #bbb;border-radius:6px;margin-top:5px;transition:border-color .15s;}
+.sig-drop:focus,.sig-drop:hover{border-color:var(--gr-md);}
+.sig-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:11px;color:#bbb;white-space:nowrap;pointer-events:none;user-select:none;}
+.sig-img-wrap{display:none;border:1px solid #d0e8da;border-radius:6px;padding:4px;margin-top:5px;position:relative;min-height:40px;background:#fafffe;}
+.sig-img-wrap img{max-height:55px;max-width:100%;display:block;}
+.sig-clear{position:absolute;top:3px;right:4px;background:#fff;border:1px solid #ddd;border-radius:4px;cursor:pointer;font-size:11px;padding:1px 6px;color:#c0392b;line-height:1.4;}
 
 /* ── MISC ── */
 .sep{border-top:1px dashed var(--bd);margin:12px 0;}
@@ -161,6 +167,10 @@ textarea{resize:vertical;min-height:80px;}
   .avis-grid{grid-template-columns:1fr 1fr;}
   .avis-box{padding:6px 8px;font-size:8pt;}
   .sign-line{height:35px;}
+  .sig-drop{height:35px;}
+  .sig-hint{display:none!important;}
+  .sig-img-wrap img{max-height:40px;}
+  .sig-clear{display:none!important;}
   .sep{margin:4px 0;}
   .st{font-size:8pt;margin-bottom:2px;}
 }
@@ -366,8 +376,18 @@ textarea{resize:vertical;min-height:80px;}
       <p class="st">Signature de l'agent</p>
       <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end;">
         <div style="flex:2;min-width:200px;">
-          <label class="lb">Signature</label>
-          <div class="sign-line"></div>
+          <label class="lb">Signature de l'agent</label>
+          <!-- image collée -->
+          <div class="sig-img-wrap" id="sig-img-wrap">
+            <img id="sig-img" src="" alt="signature">
+            <button class="sig-clear" onclick="clearSig()" title="Supprimer">×</button>
+          </div>
+          <!-- zone coller -->
+          <div class="sig-drop" id="sig-drop" tabindex="0" title="Cliquez ici puis Ctrl+V pour coller une image de signature">
+            <span class="sig-hint">📋 Cliquez ici + Ctrl+V pour coller une image</span>
+          </div>
+          <!-- ou saisir le nom -->
+          <input type="text" id="sig-nom" placeholder="Ou tapez votre nom…" style="margin-top:7px;">
         </div>
         <div style="flex:1;min-width:160px;">
           <label class="lb">Date</label>
@@ -490,6 +510,8 @@ function getData(){
     coursAbsence: gv('cours-absence'),
     avisAccord: gv('avis-accord'), avisMotif: gv('avis-motif'),
     dateSignature: gv('date-signature'),
+    sigNom: gv('sig-nom'),
+    sigImg: sigImgData,
   };
 }
 
@@ -511,6 +533,8 @@ function setData(d){
   sv('cours-absence',d.coursAbsence);
   sv('avis-accord',d.avisAccord); sv('avis-motif',d.avisMotif);
   sv('date-signature',d.dateSignature);
+  sv('sig-nom',d.sigNom);
+  if(d.sigImg){ sigImgData=d.sigImg; applySigImg(d.sigImg); }
 }
 
 /* ── RÉINITIALISATION ── */
@@ -518,11 +542,58 @@ function doReset(){
   if(!confirm('Réinitialiser tous les champs ?\nLes données non sauvegardées seront perdues.')) return;
   document.querySelectorAll('input[type=text],input[type=email],input[type=date],input[type=time],textarea').forEach(function(e){e.value='';});
   document.querySelectorAll('input[type=checkbox]').forEach(function(e){e.checked=false;});
+  clearSig();
   localStorage.removeItem(KEY);
   var dd=document.getElementById('date-signature');
   if(dd) dd.value=new Date().toISOString().slice(0,10);
   flash('↺ Formulaire réinitialisé');
 }
+
+/* ── SIGNATURE IMAGE ── */
+var sigImgData='';
+
+function applySigImg(src){
+  var wrap=document.getElementById('sig-img-wrap');
+  var img=document.getElementById('sig-img');
+  var drop=document.getElementById('sig-drop');
+  if(!wrap||!img||!drop) return;
+  img.src=src;
+  wrap.style.display='block';
+  drop.style.display='none';
+}
+
+function clearSig(){
+  sigImgData='';
+  var wrap=document.getElementById('sig-img-wrap');
+  var img=document.getElementById('sig-img');
+  var drop=document.getElementById('sig-drop');
+  if(wrap) wrap.style.display='none';
+  if(img) img.src='';
+  if(drop) drop.style.display='block';
+}
+
+(function(){
+  var drop=document.getElementById('sig-drop');
+  if(!drop) return;
+  document.addEventListener('paste',function(e){
+    if(document.activeElement!==drop) return;
+    var items=(e.clipboardData||window.clipboardData||{}).items||[];
+    for(var i=0;i<items.length;i++){
+      if(items[i].type.indexOf('image')!==-1){
+        e.preventDefault();
+        var blob=items[i].getAsFile();
+        var reader=new FileReader();
+        reader.onload=function(ev){
+          sigImgData=ev.target.result;
+          applySigImg(sigImgData);
+          localStorage.setItem(KEY,JSON.stringify(getData()));
+        };
+        reader.readAsDataURL(blob);
+        return;
+      }
+    }
+  });
+})();
 
 /* ── SAUVEGARDE AUTO ── */
 var KEY='om_perso_v1';
