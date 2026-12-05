@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordre de Mission Personnel – Lycée Léopold Elfort</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gr:#1a6b4a; --gr-lt:#e8f5ef; --gr-md:#2e9069;
+  --go:#c8960a; --go-lt:#fef9e7;
+  --bg:#f2f4f3; --card:#fff;
+  --tx:#1c2b22; --mu:#5a7068; --bd:#d0dbd5;
+  --sh:0 2px 12px rgba(26,107,74,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.6;}
+
+/* ── TOPBAR ── */
+#bar{position:sticky;top:0;z-index:200;background:var(--gr);display:flex;align-items:center;gap:7px;padding:8px 18px;box-shadow:0 3px 14px rgba(0,0,0,.28);flex-wrap:wrap;}
+#bar .nm{color:#fff;font-weight:700;font-size:13px;flex:1;min-width:140px;}
+#bar .nm small{display:block;font-weight:300;font-size:10px;opacity:.8;}
+.tb{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border:none;border-radius:6px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tb svg{width:14px;height:14px;flex-shrink:0;}
+.tb-w{background:#fff;color:var(--gr);} .tb-w:hover{background:var(--gr-lt);}
+.tb-g{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);} .tb-g:hover{background:rgba(255,255,255,.26);}
+.tb-o{background:var(--go);color:#fff;} .tb-o:hover{background:#a97c08;}
+.tb-r{background:rgba(192,57,43,.80);color:#fff;border:1px solid rgba(255,255,255,.2);} .tb-r:hover{background:#c0392b;}
+#badge{font-size:10px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:4px;}
+#badge .dot{width:7px;height:7px;border-radius:50%;background:#6fcf97;}
+#fl{display:none;}
+
+/* ── WRAP ── */
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px;}
+
+/* ── PAGE HEADER ── */
+.ph{background:var(--card);border-radius:12px;padding:20px 24px;margin-bottom:16px;box-shadow:var(--sh);display:flex;align-items:center;gap:18px;border-top:5px solid var(--gr);}
+.ph-logo{width:58px;height:58px;border-radius:10px;background:var(--gr);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ph-logo svg{width:36px;height:36px;fill:#fff;}
+.ph-txt h1{font-size:1.4rem;font-weight:800;color:var(--gr);letter-spacing:-.5px;}
+.ph-txt p{color:var(--mu);font-size:12px;margin-top:1px;}
+
+/* ── INFOBOX ── */
+.ib{background:var(--go-lt);border-left:4px solid var(--go);border-radius:0 8px 8px 0;padding:11px 14px;margin-bottom:16px;font-size:12.5px;color:#6b5300;}
+.ib b{display:block;margin-bottom:2px;font-size:13px;}
+
+/* ── SECTION ── */
+.sec{background:var(--card);border-radius:10px;box-shadow:var(--sh);margin-bottom:14px;overflow:hidden;}
+.sh{background:var(--gr);color:#fff;padding:9px 16px;font-weight:700;font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.sh svg{width:13px;height:13px;fill:#fff;opacity:.85;}
+.sb{padding:15px 18px;}
+
+/* ── AIDE ── */
+.sec-aide .sh{background:#2c5f8a;cursor:pointer;user-select:none;justify-content:space-between;}
+.sec-aide .sh:hover{background:#245078;}
+.ai{font-size:14px;}
+.aide-bd{display:none;padding:14px 18px;background:#f0f6fb;border-top:2px solid #cce0f0;}
+.aide-bd.show{display:block;}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:10px;margin-top:8px;}
+.ac{background:#fff;border-radius:8px;padding:11px 13px;border-left:3px solid var(--gr);box-shadow:0 1px 5px rgba(0,0,0,.07);}
+.ac h4{font-size:11px;font-weight:700;color:var(--gr);margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px;}
+.ac p{font-size:11.5px;color:var(--mu);line-height:1.5;}
+
+/* ── GRID ── */
+.row{display:flex;gap:12px;margin-bottom:11px;}
+.row:last-child{margin-bottom:0;}
+.col{flex:1;} .col2{flex:2;} .col3{flex:3;}
+
+/* ── FIELDS ── */
+.lb{display:block;margin-bottom:3px;font-weight:600;font-size:10.5px;color:var(--gr);letter-spacing:.3px;text-transform:uppercase;}
+input[type=text],input[type=email],input[type=date],input[type=time],input[type=number],select,textarea{
+  width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;
+  font-family:'Outfit',sans-serif;font-size:13px;color:var(--tx);background:#fffde7;
+  transition:border .2s,box-shadow .2s;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--gr-md);outline:none;box-shadow:0 0 0 3px rgba(46,144,105,.13);background:#fff;}
+textarea{resize:vertical;min-height:80px;}
+
+/* ── CHECKS ── */
+.cg{display:flex;flex-wrap:wrap;gap:7px 15px;padding:10px;background:#f7faf9;border:1px solid var(--bd);border-radius:6px;margin-top:4px;}
+.cg label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;white-space:nowrap;}
+.cg input[type=checkbox]{width:15px;height:15px;accent-color:var(--gr);cursor:pointer;flex-shrink:0;}
+
+/* ── AVIS ── */
+.avis-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px;}
+.avis-box{background:#f7faf9;border:1px solid var(--bd);border-radius:8px;padding:13px 15px;}
+.avis-box label{display:block;font-weight:700;font-size:12px;color:var(--gr);margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px;}
+.sign-block{text-align:right;font-size:12px;color:var(--mu);}
+.sign-line{height:55px;border-bottom:1px solid #aaa;margin-top:5px;}
+
+/* ── MISC ── */
+.sep{border-top:1px dashed var(--bd);margin:12px 0;}
+.st{font-weight:700;color:var(--gr);font-size:12.5px;margin-bottom:7px;}
+
+/* ── MODAL ── */
+#mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;}
+#mod.on{display:flex;}
+.mb{background:#fff;border-radius:14px;padding:26px;max-width:500px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,.35);}
+.mb h2{font-size:1.05rem;color:var(--gr);margin-bottom:8px;}
+.mb p{font-size:13px;color:var(--mu);margin-bottom:14px;line-height:1.7;}
+.mbs{display:flex;gap:9px;flex-wrap:wrap;}
+.mbt{flex:1;padding:10px;border:none;border-radius:7px;font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;cursor:pointer;}
+.mbt:hover{opacity:.87;}
+.mbt-g{background:var(--gr);color:#fff;} .mbt-l{background:var(--gr-lt);color:var(--gr);} .mbt-b{background:#2980b9;color:#fff;} .mbt-c{background:#eee;color:#555;}
+
+/* ── VERROUILLAGE DIRECTION ── */
+.admin-section-locked{pointer-events:none!important;opacity:.3;filter:blur(2px);user-select:none;}
+.admin-unlock-banner{display:flex;align-items:center;justify-content:space-between;background:#f0f0f0;border:2px solid #ccc;border-radius:9px;padding:12px 18px;margin-bottom:8px;}
+.aub-left{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#555;}
+.aub-left svg{width:18px;height:18px;fill:#888;flex-shrink:0;}
+.aub-btn{padding:8px 18px;background:var(--gr);color:#fff;border:none;border-radius:7px;font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;}
+.aub-btn:hover{background:var(--gr-md);}
+#lock-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:9999;align-items:center;justify-content:center;}
+#lock-modal.on{display:flex;}
+.lock-mb{background:#fff;border-radius:14px;padding:26px;max-width:370px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.lock-mb h3{font-size:1rem;font-weight:800;color:var(--gr);margin-bottom:6px;}
+.lock-mb p{font-size:12.5px;color:var(--mu);margin-bottom:16px;line-height:1.6;}
+.lock-err{background:#fdf0ef;border:1px solid #e8b4b0;border-radius:6px;padding:8px 12px;font-size:12.5px;color:#b03a2e;margin-bottom:12px;display:none;}
+.lock-err.on{display:block;}
+.lock-input{width:100%;padding:9px 11px;border:1.5px solid var(--bd);border-radius:7px;font-family:'Outfit',sans-serif;font-size:14px;margin-bottom:13px;color:var(--tx);background:#fafcfb;}
+.lock-input:focus{border-color:var(--gr-md);outline:none;box-shadow:0 0 0 3px rgba(46,144,105,.13);}
+.lock-btns{display:flex;gap:9px;}
+.lock-btns button{flex:1;padding:10px;border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;cursor:pointer;}
+.lock-ok{background:var(--gr);color:#fff;}.lock-ok:hover{background:var(--gr-md);}
+.lock-cc{background:#eee;color:#555;}
+@media(max-width:600px){.row{flex-direction:column;}.ph{flex-direction:column;gap:12px;}.avis-grid{grid-template-columns:1fr;}}
+@media print{.admin-unlock-banner,#lock-modal{display:none!important;}.admin-section-locked{pointer-events:unset!important;opacity:1!important;filter:none!important;}}
+
+/* ═══════════════════════════════════════
+   IMPRESSION A4
+═══════════════════════════════════════ */
+@media print{
+  @page{size:A4;margin:12mm 11mm;}
+
+  #bar,#mod,.ib,.sec-aide{display:none!important;}
+
+  body{background:#fff;font-size:8.5pt;color:#000;font-family:'Outfit',sans-serif;}
+  .wrap{padding:0;max-width:none;}
+
+  .sec{box-shadow:none;border:1px solid #ccc;border-radius:3px;margin-bottom:5px;break-inside:avoid;}
+  .sec.np{display:none!important;}
+  .sh{background:#e8e8e8!important;color:#000!important;border-bottom:1px solid #bbb!important;padding:5px 10px;font-size:7.5pt;}
+  .sb{padding:6px 10px;}
+  .ph{box-shadow:none;border:1px solid #ccc;padding:9px 12px;margin-bottom:5px;border-radius:3px;}
+  .ph-txt h1{font-size:13pt;} .ph-txt p{font-size:8pt;}
+  .ph-logo{width:46px;height:46px;}
+  .row{margin-bottom:4px;}
+
+  input[type=text],input[type=email],input[type=date],input[type=time],input[type=number],textarea{
+    border:none!important;background:transparent!important;box-shadow:none!important;padding:1px 0!important;font-size:8.5pt;min-height:unset;color:#1e3a6e!important;
+  }
+  input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!important;}
+  ::-webkit-input-placeholder{color:transparent!important;opacity:0!important;}
+  textarea{min-height:unset;overflow:hidden;}
+  select{display:none!important;}
+  .sp{display:inline!important;color:#1e3a6e!important;}
+
+  .cg label.np{display:none!important;}
+  .cg{padding:3px 5px;gap:3px 12px;font-size:8pt;}
+
+  .avis-grid{grid-template-columns:1fr 1fr;}
+  .avis-box{padding:6px 8px;font-size:8pt;}
+  .sign-line{height:35px;}
+  .sep{margin:4px 0;}
+  .st{font-size:8pt;margin-bottom:2px;}
+}
+
+.pv{display:none;}
+@media print{
+  .pf{display:none!important;}
+  .pv{display:block!important;min-height:1.3em;padding:1px 0;font-size:8.5pt;line-height:1.45;color:#1e3a6e;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;}
+  .sec,.section{overflow:visible!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="bar">
+  <div class="nm">Lycée Polyvalent Léopold Elfort <small>Ordre de Mission — Personnel (sans élèves)</small></div>
+  <span id="badge"><span class="dot"></span> Sauvegarde auto</span>
+  <button class="tb tb-r" onclick="doReset()">
+    <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+    Réinitialiser
+  </button>
+  <button class="tb tb-w" onclick="doExport()">
+    <svg viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V7l-4-4zm-5 16a3 3 0 110-6 3 3 0 010 6zm3-10H5V5h10v4z"/></svg>
+    Enregistrer
+  </button>
+  <button class="tb tb-g" onclick="document.getElementById('fl').click()">
+    <svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+    Charger
+  </button>
+  <input type="file" id="fl" accept=".json" onchange="doImport(event)">
+  <button class="tb tb-o" onclick="openMod()">
+    <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    Envoyer
+  </button>
+</div>
+
+<div class="wrap">
+
+<!-- PAGE HEADER -->
+<div class="ph">
+  <div class="ph-logo"><svg viewBox="0 0 64 64"><path d="M32 4C16.536 4 4 16.536 4 32s12.536 28 28 28 28-12.536 28-28S47.464 4 32 4zm0 4c13.255 0 24 10.745 24 24S45.255 56 32 56 8 45.255 8 32 18.745 8 32 8zm-2 8v14H18l14 16 14-16H34V16h-4z"/></svg></div>
+  <div class="ph-txt">
+    <h1>ORDRE DE MISSION — PERSONNEL</h1>
+    <p>Formation ou déplacement d'un personnel (sans élèves) — Lycée Polyvalent Léopold Elfort — Mana, Guyane</p>
+    <p style="font-size:10.5px;color:#bbb;margin-top:1px;">À remettre au Chef d'Établissement <strong>15 jours avant</strong> la date du départ</p>
+  </div>
+</div>
+
+<!-- INFOBOX -->
+<div class="ib">
+  <b>📋 Mode d'emploi</b>
+  <strong>Enregistrer</strong> télécharge un fichier .json de votre saisie. <strong>Charger</strong> pour le reprendre ultérieurement. Utilisez <strong>Ctrl+P</strong> (ou Cmd+P) pour imprimer ou générer un PDF. Nom et prénom du personnel sont obligatoires.
+</div>
+
+<!-- AIDE -->
+<div class="sec sec-aide">
+  <div class="sh" onclick="toggleAide(this)" style="cursor:pointer;user-select:none;">
+    <span style="display:flex;align-items:center;gap:7px;"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>Aide — Guide de saisie</span>
+    <span class="ai">▶</span>
+  </div>
+  <div class="aide-bd" id="ai-bd">
+    <div class="ag">
+      <div class="ac"><h4>📋 Destinataires</h4><p>Cochez les personnes à qui transmettre l'ordre de mission : Proviseur, Gestionnaire, Proviseur Adjoint, CPE, Secrétariat, Demandeur.</p></div>
+      <div class="ac"><h4>👤 Personnel concerné</h4><p>Renseignez le nom, prénom, fonction ou discipline, téléphone et courriel de l'agent concerné par la mission.</p></div>
+      <div class="ac"><h4>📌 Nature de la mission</h4><p>Cochez le type de mission : Formation, Mobilité Erasmus+, Réunion/jury ou Autre (précisez dans le champ libre).</p></div>
+      <div class="ac"><h4>🌍 Mission</h4><p>Précisez l'intitulé de la mission, l'organisme, le lieu et les dates de début et de fin.</p></div>
+      <div class="ac"><h4>🚗 Transport</h4><p>Indiquez le moyen de transport et les dates/heures d'aller et de retour.</p></div>
+      <div class="ac"><h4>💶 Prise en charge</h4><p>Cochez l'organisme qui prend en charge les frais : Erasmus+, organisme de formation, établissement, sans frais ou autre.</p></div>
+      <div class="ac"><h4>🏫 Cours concernés</h4><p>Listez les classes, horaires de cours non assurés et l'organisation prévue (travail donné, remplacement).</p></div>
+      <div class="ac"><h4>💾 Sauvegarde</h4><p>« Enregistrer » crée un fichier .json. Sur un autre PC, « Charger » pour reprendre la saisie.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. DESTINATAIRES -->
+<div class="sec" id="s-dest">
+  <div class="sh"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>Destinataires</div>
+  <div class="sb">
+    <label class="lb">Cocher les destinataires de cet ordre de mission</label>
+    <div class="cg">
+      <label><input type="checkbox" class="cdest" value="Proviseur"> Proviseur</label>
+      <label><input type="checkbox" class="cdest" value="Gestionnaire"> Gestionnaire</label>
+      <label><input type="checkbox" class="cdest" value="Proviseur Adjoint"> Proviseur Adjoint</label>
+      <label><input type="checkbox" class="cdest" value="CPE"> CPE</label>
+      <label><input type="checkbox" class="cdest" value="Secrétariat"> Secrétariat</label>
+      <label><input type="checkbox" class="cdest" value="Demandeur"> Demandeur</label>
+    </div>
+  </div>
+</div>
+
+<!-- 2. PERSONNEL CONCERNÉ -->
+<div class="sec" id="s-personnel">
+  <div class="sh"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>1. Le personnel concerné</div>
+  <div class="sb">
+    <div class="row">
+      <div class="col2"><label class="lb">Nom *</label><input type="text" id="agent-nom" placeholder="NOM"></div>
+      <div class="col2"><label class="lb">Prénom *</label><input type="text" id="agent-prenom" placeholder="Prénom"></div>
+    </div>
+    <div class="row">
+      <div class="col2"><label class="lb">Fonction / discipline</label><input type="text" id="agent-fonction" placeholder="Ex : Professeur de mathématiques, CPE…"></div>
+      <div class="col"><label class="lb">Téléphone</label><input type="text" id="agent-tel" placeholder="Ex : 06 00 00 00 00"></div>
+      <div class="col2"><label class="lb">Courriel</label><input type="email" id="agent-email" placeholder="prenom.nom@ac-guyane.fr"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. LA MISSION -->
+<div class="sec" id="s-mission">
+  <div class="sh"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>2. La mission</div>
+  <div class="sb">
+    <div style="margin-bottom:11px;">
+      <label class="lb">Nature de la mission</label>
+      <div class="cg">
+        <label><input type="checkbox" class="cnature" value="Formation"> Formation</label>
+        <label><input type="checkbox" class="cnature" value="Mobilité Erasmus+"> Mobilité Erasmus+</label>
+        <label><input type="checkbox" class="cnature" value="Réunion / jury"> Réunion / jury</label>
+        <label style="gap:4px;"><input type="checkbox" class="cnature" value="Autre"> Autre :
+          <input type="text" id="nature-autre" placeholder="précisez…" style="width:140px;padding:3px 7px;font-size:12px;min-height:unset;background:#fffde7;">
+        </label>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col3"><label class="lb">Intitulé de la mission</label><input type="text" id="mission-intitule" placeholder="Ex : Formation numérique, Jury CAP, Mobilité Erasmus+…"></div>
+    </div>
+    <div class="row">
+      <div class="col2"><label class="lb">Organisme / structure d'accueil</label><input type="text" id="mission-organisme" placeholder="Ex : ESPE de Guyane, Rectorat, partenaire Erasmus…"></div>
+      <div class="col2"><label class="lb">Lieu (ville, pays)</label><input type="text" id="mission-lieu" placeholder="Ex : Cayenne, Martinique, Portugal…"></div>
+    </div>
+    <div class="row">
+      <div class="col"><label class="lb">Date de début</label><input type="date" id="mission-debut"></div>
+      <div class="col"><label class="lb">Date de fin</label><input type="date" id="mission-fin"></div>
+      <div class="col2"></div>
+    </div>
+    <div>
+      <label class="lb">Objectifs de la mission (court descriptif)</label>
+      <textarea id="mission-objectifs" style="min-height:80px;" placeholder="Décrivez brièvement les objectifs et apports attendus de cette mission…"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- 4. TRANSPORT -->
+<div class="sec" id="s-transport">
+  <div class="sh"><svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/></svg>3. Transport</div>
+  <div class="sb">
+    <div style="margin-bottom:11px;">
+      <label class="lb">Moyen de transport</label>
+      <div class="cg">
+        <label><input type="checkbox" class="ctransport" value="Avion"> Avion</label>
+        <label><input type="checkbox" class="ctransport" value="Véhicule personnel"> Véhicule personnel</label>
+        <label><input type="checkbox" class="ctransport" value="Véhicule de service"> Véhicule de service</label>
+        <label style="gap:4px;"><input type="checkbox" class="ctransport" value="Autre"> Autre :
+          <input type="text" id="transport-autre" placeholder="précisez…" style="width:140px;padding:3px 7px;font-size:12px;min-height:unset;background:#fffde7;">
+        </label>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col2"><label class="lb">Lieu de départ</label><input type="text" id="depart-lieu" placeholder="Ex : Lycée Léopold Elfort, Mana…"></div>
+      <div class="col"></div>
+    </div>
+    <div class="row">
+      <div class="col"><label class="lb">Aller — date</label><input type="date" id="aller-date"></div>
+      <div class="col"><label class="lb">Aller — heure</label><input type="time" id="aller-heure"></div>
+      <div class="col"><label class="lb">Retour — date</label><input type="date" id="retour-date"></div>
+      <div class="col"><label class="lb">Retour — heure</label><input type="time" id="retour-heure"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. PRISE EN CHARGE DES FRAIS -->
+<div class="sec" id="s-frais">
+  <div class="sh"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"/></svg>4. Prise en charge des frais</div>
+  <div class="sb">
+    <label class="lb">Organisme prenant en charge les frais</label>
+    <div class="cg">
+      <label><input type="checkbox" class="cfrais" value="Erasmus+"> Erasmus+</label>
+      <label><input type="checkbox" class="cfrais" value="Organisme de formation"> Organisme de formation</label>
+      <label><input type="checkbox" class="cfrais" value="Établissement"> Établissement</label>
+      <label><input type="checkbox" class="cfrais" value="Sans frais"> Sans frais</label>
+      <label style="gap:4px;"><input type="checkbox" class="cfrais" value="Autre"> Autre :
+        <input type="text" id="frais-autre" placeholder="précisez…" style="width:140px;padding:3px 7px;font-size:12px;min-height:unset;background:#fffde7;">
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- 6. CLASSES ET COURS CONCERNÉS -->
+<div class="sec" id="s-cours">
+  <div class="sh"><svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>5. Classes et cours concernés par l'absence</div>
+  <div class="sb">
+    <label class="lb">Classes et heures de cours non assurées, et organisation prévue (travail donné, remplacement)</label>
+    <textarea id="cours-absence" style="min-height:100px;" placeholder="Ex : 2nde Pro MELEC — lundi 9h-11h : exercices distribués&#10;BTS SN2 — mercredi 14h-16h : remplacement prévu avec M. Dupont…"></textarea>
+  </div>
+</div>
+
+<!-- 7. DÉCISION CHEF D'ÉTABLISSEMENT -->
+<div class="sec" id="s-avis">
+  <div class="sh"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Décision du chef d'établissement</div>
+  <div class="sb">
+    <div class="avis-grid">
+      <div class="avis-box">
+        <label>Accord (vaut ordre de mission)</label>
+        <textarea id="avis-accord" style="min-height:50px;" placeholder="Mentions complémentaires éventuelles…"></textarea>
+      </div>
+      <div class="avis-box">
+        <label>Refus — Motif</label>
+        <textarea id="avis-motif" style="min-height:50px;" placeholder="Motif du refus…"></textarea>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px;">
+      <div class="avis-box">
+        <label>Signature de l'agent</label>
+        <div class="sign-line"></div>
+      </div>
+      <div class="avis-box" style="text-align:center;">
+        <label>Date</label>
+        <p style="font-size:12px;color:var(--mu);">MANA, le</p>
+        <input type="date" id="date-signature" style="margin-top:6px;">
+      </div>
+      <div class="avis-box">
+        <label>Le Proviseur</label>
+        <div class="sign-line"></div>
+        <p style="font-size:11px;color:var(--mu);margin-top:6px;text-align:center;"><strong>Christophe BIGNON</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- MODAL VERROUILLAGE DIRECTION -->
+<div id="lock-modal">
+  <div class="lock-mb">
+    <h3>🔒 Accès Direction</h3>
+    <p>Zone réservée au chef d'établissement.<br>Saisissez le mot de passe pour accéder aux champs.</p>
+    <div class="lock-err" id="lock-err">Mot de passe incorrect.</div>
+    <input type="password" class="lock-input" id="lock-pwd" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doUnlock()">
+    <div class="lock-btns">
+      <button class="lock-ok" onclick="doUnlock()">🔓 Déverrouiller</button>
+      <button class="lock-cc" onclick="closeLock()">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ENVOI -->
+<div id="mod">
+  <div class="mb">
+    <h2>📤 Envoyer l'ordre de mission</h2>
+    <p>
+      <strong>Étape 1 :</strong> Imprimez / générez le PDF via <strong>Ctrl+P</strong> (Cmd+P sur Mac).<br>
+      <strong>Étape 2 :</strong> Ouvrez la messagerie pré-remplie et joignez le PDF avant d'envoyer.<br>
+      <span style="font-size:11.5px;font-style:italic;color:#888">Si votre messagerie ne s'ouvre pas, copiez les informations ci-dessous :</span>
+    </p>
+    <div style="background:#f5f7ff;border:1px solid #dde3f5;border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:12.5px;">
+      <div style="display:flex;align-items:center;gap:8px;padding:4px 0;">
+        <span style="width:90px;color:#888;font-size:11px;font-weight:700;flex-shrink:0">Destinataire</span>
+        <span style="flex:1;color:#1e3a6e;font-weight:500" id="mail-chef"></span>
+        <button style="background:#e3e9f8;border:1px solid #c5cee8;color:#1e3a6e;border-radius:5px;padding:3px 8px;font-size:11px;cursor:pointer" onclick="copyClip('mail-chef',this)">📋 Copier</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid #e8ecf5;margin-top:4px;">
+        <span style="width:90px;color:#888;font-size:11px;font-weight:700;flex-shrink:0">Copie (cc)</span>
+        <span style="flex:1;color:#1e3a6e;font-weight:500" id="mail-sec"></span>
+        <button style="background:#e3e9f8;border:1px solid #c5cee8;color:#1e3a6e;border-radius:5px;padding:3px 8px;font-size:11px;cursor:pointer" onclick="copyClip('mail-sec',this)">📋 Copier</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid #e8ecf5;margin-top:4px;">
+        <span style="width:90px;color:#888;font-size:11px;font-weight:700;flex-shrink:0">Objet</span>
+        <span style="flex:1;color:#1e3a6e;font-weight:500" id="mail-subj">—</span>
+        <button style="background:#e3e9f8;border:1px solid #c5cee8;color:#1e3a6e;border-radius:5px;padding:3px 8px;font-size:11px;cursor:pointer" onclick="copyClip('mail-subj',this)">📋 Copier</button>
+      </div>
+    </div>
+    <div class="mbs">
+      <button class="mbt mbt-b" onclick="window.print()">🖨 Imprimer / PDF</button>
+      <button class="mbt mbt-g" onclick="doMail()">✉️ Ouvrir la messagerie</button>
+      <button class="mbt mbt-l" onclick="doExport()">💾 Enregistrer (.json)</button>
+      <button class="mbt mbt-c" onclick="closeMod()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ── AIDE ── */
+function toggleAide(hd){
+  var bd=document.getElementById('ai-bd');
+  var ico=hd.querySelector('.ai');
+  var open=bd.classList.toggle('show');
+  if(ico) ico.textContent=open?'▼':'▶';
+}
+
+/* ── UTILITAIRES ── */
+function e(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function gv(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
+function sv(id,v){ var el=document.getElementById(id); if(el&&v!=null) el.value=v; }
+function gchk(sel){ return Array.from(document.querySelectorAll(sel+':checked')).map(function(c){return c.value;}); }
+function schk(sel,vals){ document.querySelectorAll(sel).forEach(function(c){c.checked=(vals||[]).indexOf(c.value)>-1;}); }
+function todayStr(){ return new Date().toISOString().slice(0,10).replace(/-/g,''); }
+function safeName(s){ return (s||'OrdresMissionPersonnel').replace(/[^a-zA-Z0-9À-ɏ]/g,'_').replace(/_+/g,'_').substring(0,40); }
+
+/* ── COLLECTE ── */
+function getData(){
+  return {
+    agentNom: gv('agent-nom'), agentPrenom: gv('agent-prenom'),
+    agentFonction: gv('agent-fonction'), agentTel: gv('agent-tel'), agentEmail: gv('agent-email'),
+    destinataires: gchk('.cdest'),
+    natures: gchk('.cnature'), natureAutre: gv('nature-autre'),
+    missionIntitule: gv('mission-intitule'), missionOrganisme: gv('mission-organisme'),
+    missionLieu: gv('mission-lieu'), missionDebut: gv('mission-debut'), missionFin: gv('mission-fin'),
+    missionObjectifs: gv('mission-objectifs'),
+    transports: gchk('.ctransport'), transportAutre: gv('transport-autre'),
+    departLieu: gv('depart-lieu'),
+    allerDate: gv('aller-date'), allerHeure: gv('aller-heure'),
+    retourDate: gv('retour-date'), retourHeure: gv('retour-heure'),
+    frais: gchk('.cfrais'), fraisAutre: gv('frais-autre'),
+    coursAbsence: gv('cours-absence'),
+    avisAccord: gv('avis-accord'), avisMotif: gv('avis-motif'),
+    dateSignature: gv('date-signature'),
+  };
+}
+
+/* ── RESTAURATION ── */
+function setData(d){
+  if(!d) return;
+  sv('agent-nom',d.agentNom); sv('agent-prenom',d.agentPrenom);
+  sv('agent-fonction',d.agentFonction); sv('agent-tel',d.agentTel); sv('agent-email',d.agentEmail);
+  schk('.cdest',d.destinataires||[]);
+  schk('.cnature',d.natures||[]); sv('nature-autre',d.natureAutre);
+  sv('mission-intitule',d.missionIntitule); sv('mission-organisme',d.missionOrganisme);
+  sv('mission-lieu',d.missionLieu); sv('mission-debut',d.missionDebut); sv('mission-fin',d.missionFin);
+  sv('mission-objectifs',d.missionObjectifs);
+  schk('.ctransport',d.transports||[]); sv('transport-autre',d.transportAutre);
+  sv('depart-lieu',d.departLieu);
+  sv('aller-date',d.allerDate); sv('aller-heure',d.allerHeure);
+  sv('retour-date',d.retourDate); sv('retour-heure',d.retourHeure);
+  schk('.cfrais',d.frais||[]); sv('frais-autre',d.fraisAutre);
+  sv('cours-absence',d.coursAbsence);
+  sv('avis-accord',d.avisAccord); sv('avis-motif',d.avisMotif);
+  sv('date-signature',d.dateSignature);
+}
+
+/* ── RÉINITIALISATION ── */
+function doReset(){
+  if(!confirm('Réinitialiser tous les champs ?\nLes données non sauvegardées seront perdues.')) return;
+  document.querySelectorAll('input[type=text],input[type=email],input[type=date],input[type=time],textarea').forEach(function(e){e.value='';});
+  document.querySelectorAll('input[type=checkbox]').forEach(function(e){e.checked=false;});
+  localStorage.removeItem(KEY);
+  var dd=document.getElementById('date-signature');
+  if(dd) dd.value=new Date().toISOString().slice(0,10);
+  flash('↺ Formulaire réinitialisé');
+}
+
+/* ── SAUVEGARDE AUTO ── */
+var KEY='om_perso_v1';
+function flash(msg){
+  var el=document.getElementById('badge');
+  el.innerHTML='<span class="dot"></span> '+msg;
+  setTimeout(function(){el.innerHTML='<span class="dot"></span> Sauvegarde auto';},2500);
+}
+setInterval(function(){ localStorage.setItem(KEY,JSON.stringify(getData())); },30000);
+
+/* ── ENREGISTRER (fichier .json) ── */
+function doExport(){
+  var data=getData();
+  localStorage.setItem(KEY,JSON.stringify(data));
+  var fname='OM_PERSO_'+safeName((data.agentNom||'')+'_'+(data.agentPrenom||''))+'.json';
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download=fname;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+  flash('✅ Enregistré : '+fname);
+}
+
+/* ── IMPORT ── */
+function doImport(evt){
+  var file=evt.target.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      setData(d); localStorage.setItem(KEY,JSON.stringify(d));
+      flash('📂 Fiche chargée !');
+    }catch(err){
+      alert('❌ Fichier invalide. Choisissez un fichier .json exporté depuis cette application.');
+    }
+  };
+  reader.readAsText(file); evt.target.value='';
+}
+
+/* ── IMPRESSION ── */
+function prepPrint(){
+  var nom=gv('agent-nom'), prenom=gv('agent-prenom');
+  if(!nom||!prenom){
+    var msg='⚠️ Champs obligatoires manquants :\n';
+    if(!nom) msg+='\n• Nom du personnel';
+    if(!prenom) msg+='\n• Prénom du personnel';
+    alert(msg); return;
+  }
+  localStorage.setItem(KEY,JSON.stringify(getData()));
+  document.querySelectorAll('.cg label').forEach(function(lbl){
+    lbl.classList.toggle('np',!lbl.querySelector('input[type=checkbox]').checked);
+  });
+  ['s-dest','s-personnel','s-mission','s-transport','s-frais','s-cours','s-avis'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.classList.remove('np');
+  });
+}
+window.addEventListener('beforeprint',function(){ prepPrint(); });
+window.addEventListener('afterprint',function(){
+  setTimeout(function(){ document.querySelectorAll('.np').forEach(function(el){el.classList.remove('np');}); },200);
+});
+(function(){
+  function clearPv(){ document.querySelectorAll('.pv').forEach(function(el){el.remove();}); document.querySelectorAll('.pf').forEach(function(el){el.classList.remove('pf');}); }
+  window.addEventListener('beforeprint',function(){
+    clearPv();
+    document.querySelectorAll('textarea').forEach(function(f){
+      if(!f.value||getComputedStyle(f).display==='none') return;
+      var pv=document.createElement('div'); pv.className='pv'; pv.textContent=f.value;
+      f.classList.add('pf'); f.parentNode.insertBefore(pv,f.nextSibling);
+    });
+  });
+  window.addEventListener('afterprint',function(){ setTimeout(clearPv,200); });
+})();
+
+/* ── EMAIL / COPIER ── */
+function copyClip(id,btn){
+  var t=document.getElementById(id).textContent;
+  if(!t||t==='—') return;
+  navigator.clipboard.writeText(t).then(function(){
+    var o=btn.textContent; btn.textContent='✓ Copié'; btn.style.color='#2e7d32';
+    setTimeout(function(){btn.textContent=o;btn.style.color='';},2000);
+  });
+}
+(function(){
+  var m1='christophe.bignon',m2='tatiana.agesilas',d='ac-guyane.fr';
+  var s1=document.getElementById('mail-chef'); if(s1) s1.textContent=m1+'@'+d;
+  var s2=document.getElementById('mail-sec');  if(s2) s2.textContent=m2+'@'+d;
+})();
+function openMod(){
+  localStorage.setItem(KEY,JSON.stringify(getData()));
+  var d=getData();
+  var who=(d.agentNom||'')+(d.agentPrenom?' '+d.agentPrenom:'');
+  var intit=d.missionIntitule||'Mission';
+  var subj='[Ordre de Mission Personnel] '+(who?who+' – ':'')+intit;
+  var ss=document.getElementById('mail-subj'); if(ss) ss.textContent=subj;
+  document.getElementById('mod').classList.add('on');
+}
+function closeMod(){ document.getElementById('mod').classList.remove('on'); }
+document.getElementById('mod').addEventListener('click',function(ev){if(ev.target===this)closeMod();});
+
+function doMail(){
+  var d=getData();
+  var who=(d.agentNom||'')+(d.agentPrenom?' '+d.agentPrenom:'');
+  var intit=d.missionIntitule||'Mission';
+  var sub=encodeURIComponent('[Ordre de Mission Personnel] '+(who?who+' – ':'')+intit);
+  var body=encodeURIComponent(
+    'Bonjour,\n\n'
+    +'Veuillez trouver ci-joint l\'ordre de mission :\n'
+    +'"'+(d.missionIntitule||'')+'"\n\n'
+    +'Agent : '+(d.agentNom||'')+' '+(d.agentPrenom||'')+' — '+(d.agentFonction||'')+'\n'
+    +(d.missionLieu?'Lieu : '+d.missionLieu+'\n':'')
+    +(d.missionDebut?'Du '+d.missionDebut+(d.missionFin?' au '+d.missionFin:'')+'\n':'')
+    +'\nCordialement,\n'+(d.agentNom||'')+' '+(d.agentPrenom||'')
+  );
+  var m1='christophe.bignon',m2='tatiana.agesilas',dom='ac-guyane.fr';
+  window.location.href='mailto:'+m1+'@'+dom+'?cc='+m2+'@'+dom+'&subject='+sub+'&body='+body;
+}
+
+/* ── VERROUILLAGE DIRECTION ── */
+var _remotePwd='Elfort2025';
+fetch('https://raw.githubusercontent.com/christophebignon5-crypto/hub-enseignants/main/config.json')
+  .then(function(r){return r.json();}).then(function(c){if(c.password)_remotePwd=c.password;}).catch(function(){});
+(function(){
+  var sec=document.getElementById('s-avis'); if(!sec) return;
+  sec.classList.add('admin-section-locked');
+  var banner=document.createElement('div');
+  banner.className='admin-unlock-banner';
+  banner.innerHTML='<div class="aub-left"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>Réservé à la Direction</div><button class="aub-btn" onclick="window.openLock()">🔓 Déverrouiller</button>';
+  sec.parentNode.insertBefore(banner,sec);
+  window.openLock=function(){
+    document.getElementById('lock-pwd').value='';
+    document.getElementById('lock-err').className='lock-err';
+    document.getElementById('lock-modal').classList.add('on');
+    setTimeout(function(){document.getElementById('lock-pwd').focus();},100);
+  };
+  window.closeLock=function(){ document.getElementById('lock-modal').classList.remove('on'); };
+  window.doUnlock=function(){
+    if(document.getElementById('lock-pwd').value===_remotePwd){
+      sec.classList.remove('admin-section-locked');
+      banner.style.display='none';
+      window.closeLock();
+    } else {
+      document.getElementById('lock-err').className='lock-err on';
+      document.getElementById('lock-pwd').value='';
+      document.getElementById('lock-pwd').focus();
+    }
+  };
+  document.getElementById('lock-modal').addEventListener('click',function(e){if(e.target===this)window.closeLock();});
+})();
+
+/* ── INIT ── */
+window.addEventListener('DOMContentLoaded',function(){
+  var dd=document.getElementById('date-signature');
+  if(dd&&!dd.value) dd.value=new Date().toISOString().slice(0,10);
+  try{
+    var saved=localStorage.getItem(KEY);
+    if(saved){ setData(JSON.parse(saved)); }
+  }catch(err){}
+});
+</script>
+</body>
+</html>
