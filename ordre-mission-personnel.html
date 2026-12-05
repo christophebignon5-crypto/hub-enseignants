@@ -356,7 +356,25 @@ textarea{resize:vertical;min-height:80px;}
   </div>
 </div>
 
-<!-- 7. DÉCISION CHEF D'ÉTABLISSEMENT -->
+<!-- 7. SIGNATURE DE L'AGENT -->
+<div class="sec" id="s-signature">
+  <div class="sh"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>Signature de l'agent</div>
+  <div class="sb">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;">
+      <div style="flex:2;min-width:200px;">
+        <label class="lb">Signature</label>
+        <div class="sign-line"></div>
+      </div>
+      <div style="flex:1;min-width:160px;">
+        <label class="lb">Date</label>
+        <p style="font-size:11px;color:var(--mu);margin-bottom:4px;">MANA, le</p>
+        <input type="date" id="date-signature">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. DÉCISION CHEF D'ÉTABLISSEMENT -->
 <div class="sec" id="s-avis">
   <div class="sh"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Décision du chef d'établissement</div>
   <div class="sb">
@@ -370,21 +388,9 @@ textarea{resize:vertical;min-height:80px;}
         <textarea id="avis-motif" style="min-height:50px;" placeholder="Motif du refus…"></textarea>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px;">
-      <div class="avis-box">
-        <label>Signature de l'agent</label>
-        <div class="sign-line"></div>
-      </div>
-      <div class="avis-box" style="text-align:center;">
-        <label>Date</label>
-        <p style="font-size:12px;color:var(--mu);">MANA, le</p>
-        <input type="date" id="date-signature" style="margin-top:6px;">
-      </div>
-      <div class="avis-box">
-        <label>Le Proviseur</label>
-        <div class="sign-line"></div>
-        <p style="font-size:11px;color:var(--mu);margin-top:6px;text-align:center;"><strong>Christophe BIGNON</strong></p>
-      </div>
+    <div style="margin-top:12px;" class="sign-block">
+      Le Proviseur — <strong>Christophe BIGNON</strong>
+      <div class="sign-line"></div>
     </div>
   </div>
 </div>
@@ -564,7 +570,7 @@ function prepPrint(){
   document.querySelectorAll('.cg label').forEach(function(lbl){
     lbl.classList.toggle('np',!lbl.querySelector('input[type=checkbox]').checked);
   });
-  ['s-dest','s-personnel','s-mission','s-transport','s-frais','s-cours','s-avis'].forEach(function(id){
+  ['s-dest','s-personnel','s-mission','s-transport','s-frais','s-cours','s-signature','s-avis'].forEach(function(id){
     var el=document.getElementById(id); if(el) el.classList.remove('np');
   });
 }

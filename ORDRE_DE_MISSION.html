@@ -506,7 +506,25 @@ details.paste-det[open] .paste-arr{transform:rotate(90deg);}
   </div>
 </div>
 
-<!-- 9. DÉCISION CHEF D'ÉTABLISSEMENT -->
+<!-- 9. SIGNATURE DE L'ENSEIGNANT RESPONSABLE -->
+<div class="sec" id="s-signature">
+  <div class="sh"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>Signature de l'enseignant responsable</div>
+  <div class="sb">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;">
+      <div style="flex:2;min-width:200px;">
+        <label class="lb">Signature</label>
+        <div class="sign-line"></div>
+      </div>
+      <div style="flex:1;min-width:160px;">
+        <label class="lb">Date</label>
+        <p style="font-size:11px;color:var(--mu);margin-bottom:4px;">MANA, le</p>
+        <input type="date" id="date-signature">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 10. DÉCISION CHEF D'ÉTABLISSEMENT -->
 <div class="sec" id="s-avis">
   <div class="sh"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>Décision du chef d'établissement</div>
   <div class="sb">
@@ -520,14 +538,10 @@ details.paste-det[open] .paste-arr{transform:rotate(90deg);}
         <textarea id="avis-motif" style="min-height:50px;" placeholder="Motif du refus…"></textarea>
       </div>
     </div>
-    <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;">
-      <div class="sign-block" style="flex:1;min-width:200px;text-align:left;">L'enseignant responsable :<div class="sign-line"></div></div>
-      <div class="sign-block" style="flex:1;min-width:200px;">
+    <div style="margin-top:12px;" class="sign-block">
       Le Proviseur — <strong>Christophe BIGNON</strong>
       <div class="sign-line"></div>
-      </div>
     </div>
-    <p style="font-size:11px;color:var(--mu);margin-top:8px;text-align:center;">MANA, le <input type="date" id="date-signature" style="width:auto;display:inline-block;border:none;border-bottom:1px solid var(--bd);padding:0 4px;background:transparent;font-size:11px;"></p>
   </div>
 </div>
 
@@ -972,7 +986,7 @@ function doPrint(){
     if(el) el.classList.toggle('np', !s.ok());
   });
   /* Toujours imprimés */
-  ['s-dest','s-titre','s-avis','s-rappel'].forEach(function(id){
+  ['s-dest','s-titre','s-signature','s-avis','s-rappel'].forEach(function(id){
     var el = document.getElementById(id);
     if(el) el.classList.remove('np');
   });
